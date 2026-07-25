@@ -1,0 +1,25 @@
+/* Full client-side interface translations for the static prototype. */
+(() => {
+  const en = {
+    'الرئيسية':'Home','الوظائف':'Jobs','لوحة التحكم':'Dashboard','ملفي':'My profile','تسجيل الدخول':'Sign in','إنشاء حساب':'Create account','اكتشف الوظائف':'Explore jobs','ابدأ رحلتك الآن ←':'Start now →','فرص مرنة.':'Flexible opportunities.','مسار مهني أقوى.':'A stronger career path.','منصة العمل الجزئي والعمل الحر':'Part-time & freelance platform','كيف تعمل':'How it works','معرض المواهب':'Talent showcase','التطوع':'Volunteering','تابع فرصك، دخلك، ومحادثاتك بكل سهولة.':'Track your opportunities, income, and conversations with ease.','لوحة واحدة تجمع كل ما تحتاجه لبناء مسارك في العمل الجزئي والعمل الحر.':'One place for everything you need to build your part-time and freelance career.','أهلًا بك في Part | بارت':'Welcome to Part | بارت','لديك فرص جديدة تتوافق مع مهاراتك اليوم.':'You have new opportunities that match your skills today.','الطلبات النشطة':'Active applications','الوظائف المحفوظة':'Saved jobs','العقود الموقعة':'Signed contracts','رصيد المحفظة':'Wallet balance','طلباتي الأخيرة':'My latest applications','استكشف وظائف جديدة':'Explore new jobs','اختصارات سريعة':'Quick access','رسائلي':'Messages','تواصل آمن مع الجهات':'Secure communication with employers','محفظتي':'My wallet','الأرباح والسحب والمعاملات':'Earnings, withdrawals & transactions','عقودي':'My contracts','راجع ووقّع إلكترونيًا':'Review and sign digitally','فرص مستقلة لصناعة الأثر':'Independent opportunities to make an impact','شارك موهبتك':'Share your talent','اعرض أعمالك لتصل إليك الجهات':'Show your work for employers to find you','تعلّم وتطوّر':'Learn & grow','دورات تناسب مسارك':'Courses matched to your path','إجمالي أرباحك المتاحة':'Total available earnings','آخر تحديث: اليوم':'Updated today','إدارة المحفظة':'Manage wallet','توصيات لك':'Recommendations for you','عرض الكل':'View all','المدفوعات':'Payments','المحفظة':'Wallet','الرصيد المتاح للسحب':'Available to withdraw','طلب سحب للحساب البنكي':'Withdraw to bank account','سجل المعاملات':'Transaction history','الأموال المكتسبة':'Money earned','الساعات المكتسبة':'Hours earned','ساعات العمل الجزئي والتطوع':'Part-time & volunteering hours','المعاملات الأخيرة':'Recent transactions','تسجيل خروج':'Sign out','الملف الشخصي':'Profile','حفظ التعديلات':'Save changes','استخدام موقعي الحالي':'Use my current location','توصياتي الذكية ✨':'Smart recommendations ✨','العودة للوظائف':'Back to jobs','تقدم الآن':'Apply now','حفظ الوظيفة':'Save job','الإشعارات':'Notifications','تحديد الكل كمقروء':'Mark all as read','العقود':'Contracts','المدفوعات والإيصالات':'Payments & receipts','قيّم تجربتك':'Rate your experience','إرسال التقييم':'Submit rating','فرص التطوع':'Volunteer opportunities','سجل اهتمامك':'Register interest','الدورات المقترحة':'Recommended courses','عرض المسار':'View learning path','مرحبًا بعودتك':'Welcome back','سجّل الدخول لمتابعة رحلتك المهنية.':'Sign in to continue your career journey.','باحث عن عمل':'Job seeker','جهة توظيف':'Employer','البريد الإلكتروني':'Email address','كلمة المرور':'Password','ليس لديك حساب؟':'New here?','أنشئ حسابًا جديدًا':'Create a new account'
+  };
+  const restore = node => { if (node.dataset?.partBartAr) node.textContent = node.dataset.partBartAr; };
+  const translateText = (node, lang) => {
+    const raw = node.dataset.partBartAr || node.textContent;
+    if (!node.dataset.partBartAr) node.dataset.partBartAr = raw;
+    if (lang === 'ar') return restore(node);
+    const trim = raw.trim(); const translated = en[trim];
+    if (translated) node.textContent = raw.replace(trim, translated);
+  };
+  const apply = () => {
+    const lang = document.documentElement.lang === 'en' ? 'en' : 'ar';
+    document.querySelectorAll('[data-lang]').forEach(b => b.textContent = lang === 'ar' ? 'EN 🇬🇧' : 'العربية 🇸🇦');
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode(node){ const tag=node.parentElement?.tagName; return tag==='SCRIPT'||tag==='STYLE'||!node.textContent.trim()?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT; }});
+    let node; while(node=walker.nextNode()) translateText(node, lang);
+    document.querySelectorAll('[placeholder],[title]').forEach(el => ['placeholder','title'].forEach(attr => { const raw=el.dataset[`partBart${attr}`]||el.getAttribute(attr); if(!raw)return; el.dataset[`partBart${attr}`]=raw; el.setAttribute(attr,lang==='en'?(en[raw]||raw):raw); }));
+    document.body.classList.toggle('lang-en',lang==='en');
+  };
+  document.addEventListener('DOMContentLoaded', () => { if(!document.querySelector('[data-lang]')){ const b=document.createElement('button'); b.type='button'; b.className='part-bart-language-fab'; b.dataset.lang=''; b.style.cssText='position:fixed;top:18px;inset-inline-end:18px;z-index:9999;border:1px solid #d8c5ef;border-radius:10px;padding:9px 12px;background:#fff;color:#5b21b6;font:700 13px Cairo,system-ui;box-shadow:0 8px 22px #32104a22;cursor:pointer'; document.body.append(b); } apply(); });
+  document.addEventListener('click', event => { if(event.target.closest('[data-lang]')) setTimeout(apply,0); });
+  window.PartBartLanguage = { apply };
+})();
